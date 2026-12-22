@@ -1,12 +1,12 @@
-<a href="https://mikeshiryu.github.io/vitrine-lp-builder-showcase/demo/"><img src="./assets/readme/capa.png" width="100%" alt="Vitrine. Sua empresa publica a própria página, sem programador"></a>
+<a href="https://mikeshiryu.github.io/vitrine-lp-builder-showcase/demo/"><img src="./assets/readme/capa.png" width="100%" alt="Vitrine. Monte a página da sua empresa sem chamar programador"></a>
 
 # Vitrine
 
-Escolha um modelo, troque texto e cor vendo o resultado, publique num endereço próprio e receba os contatos numa caixa de entrada.
+Você escolhe um modelo, troca o texto e a cor vendo como fica, e publica em um endereço seu. Quem preencher o formulário cai direto na sua caixa de entrada.
 
-**[Abrir a demonstração](https://mikeshiryu.github.io/vitrine-lp-builder-showcase/demo/)** | [A história no site](https://mikeshiryu.github.io/projetos/vitrine/) | [Ver no ar](https://vitrinesystem.vercel.app)
+**[Abrir a demonstração](https://mikeshiryu.github.io/vitrine-lp-builder-showcase/demo/)** | [Ler sobre ele no site](https://mikeshiryu.github.io/projetos/vitrine/) | [Ver no ar](https://vitrinesystem.vercel.app)
 
-Produto meu e do meu sócio, com código fechado. A demonstração usa dados fictícios.
+É um produto meu e do meu sócio, e o código é fechado. A demonstração usa dados inventados.
 
 <a href="https://mikeshiryu.github.io/vitrine-lp-builder-showcase/demo/"><img src="./assets/readme/demo.gif" width="100%" alt="Demonstração em movimento: Vitrine, com dados fictícios"></a>
 
@@ -19,19 +19,21 @@ Produto meu e do meu sócio, com código fechado. A demonstração usa dados fic
   </picture>
 </p>
 
-## Decisões técnicas
+## O que a gente decidiu
 
-| Escolhemos | Em vez de | Porque |
-|---|---|---|
-| Descobrir a página pelo próprio endereço | Consultar uma tabela de rotas | Sem consulta e sem cache para invalidar |
-| Pedir um único registro para o domínio próprio | Assumir o domínio inteiro | O e-mail do cliente continua onde está |
-| Gravar só se a página não mudou desde a leitura | Deixar o último a salvar vencer | Duas abas abertas não apagam o trabalho uma da outra |
-| Limpar os contatos vencidos num horário fixo, no banco | Limpar quando alguém abre a tela | O prazo vale mesmo sem ninguém olhando |
-| Começar pela estrutura que já existia, com gatilho escrito para trocar | Pagar pela maior desde o início | O custo cresce junto com o uso |
+O próprio endereço já diz qual página abrir. Com isso a gente não consulta uma tabela a cada visita e também não tem cache para limpar.
 
-## Um pedaço por dentro
+Para usar um domínio próprio, o cliente adiciona um registro só. Assumir o domínio inteiro seria mais simples para nós, mas colocaria o e-mail dele em risco.
 
-O cliente escolhe a cor da marca. O texto por cima decide sozinho se fica claro ou escuro, pela conta de contraste das regras de acessibilidade.
+Muita gente abre a mesma página em duas abas e esquece. Antes de gravar, o sistema confere se alguém mexeu nela nesse meio-tempo, então uma aba não apaga o que foi feito na outra.
+
+Os contatos têm prazo para serem apagados. Quem cuida disso é uma rotina no banco, em horário fixo, que funciona mesmo se ninguém abrir a tela.
+
+Por último, começamos com a estrutura que já existia e deixamos anotado em que momento vale trocar por uma maior. Assim o custo cresce junto com o uso.
+
+## Um pedaço do código
+
+O cliente escolhe a cor da marca, e este trecho decide se a letra em cima fica branca ou preta. A conta é a mesma das regras de acessibilidade.
 
 ```ts
 const luz = (hex: string) => {
@@ -45,9 +47,9 @@ export const textoSobre = (marca: string) =>
   1.05 / (luz(marca) + 0.05) >= 4.5 ? "#ffffff" : "#111111";
 ```
 
-Exemplo escrito para este README. O código do sistema é fechado.
+Escrevi este exemplo só para o README, já que o código do sistema é fechado.
 
-## Do que é feito
+## O que a gente usou
 
 | Peça | Onde entra |
 |---|---|
@@ -61,17 +63,17 @@ Exemplo escrito para este README. O código do sistema é fechado.
 <summary><b>Ver as telas</b></summary>
 <br>
 
-| <img src="./assets/readme/tela-editor.png" width="100%" alt="A página muda enquanto você edita"> | <img src="./assets/readme/tela-templates.png" width="100%" alt="Modelos prontos para cada tipo de negócio"> |
+| <img src="./assets/readme/tela-editor.png" width="100%" alt="Você edita de um lado e a página muda do outro"> | <img src="./assets/readme/tela-templates.png" width="100%" alt="Os modelos para começar"> |
 |---|---|
-| A página muda enquanto você edita | Modelos prontos para cada tipo de negócio |
+| Você edita de um lado e a página muda do outro | Os modelos para começar |
 
-| <img src="./assets/readme/tela-paginas.png" width="100%" alt="Todas as páginas da empresa, com miniatura"> | <img src="./assets/readme/tela-publicado.png" width="100%" alt="Um clique e a página ganha endereço próprio"> |
+| <img src="./assets/readme/tela-paginas.png" width="100%" alt="Todas as páginas da empresa"> | <img src="./assets/readme/tela-publicado.png" width="100%" alt="A página no ar, com endereço próprio"> |
 |---|---|
-| Todas as páginas da empresa, com miniatura | Um clique e a página ganha endereço próprio |
+| Todas as páginas da empresa | A página no ar, com endereço próprio |
 
-<img src="./assets/readme/tela-leads.png" width="100%" alt="Os contatos que chegam pelo formulário">
+<img src="./assets/readme/tela-leads.png" width="100%" alt="Quem preencheu o formulário">
 
-Os contatos que chegam pelo formulário
+Quem preencheu o formulário
 
 </details>
 
